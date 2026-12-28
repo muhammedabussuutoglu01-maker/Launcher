@@ -362,6 +362,17 @@ public class MainActivity extends Activity {
         }).show();
     }
 
+    private void folderMenu(String key, String entry) {
+        String[] f = entry.split("\\|", -1);
+        new AlertDialog.Builder(this).setTitle(f[1])
+            .setItems(new String[]{"Adını değiştir", "Klasörü kaldır"}, (d, w) -> {
+                List<String> l = saved(key);
+                int i = l.indexOf(entry);
+                if (w == 1) { l.remove(i); save(key, l); return; }
+                askText("Klasör adı", f[1], n -> { l.set(i, "F|" + n + "|" + f[2]); save(key, l); });
+            }).show();
+    }
+
     private interface Named { void done(String s); }
     private void askText(String title, String initial, Named result) {
         EditText in = new EditText(this);
